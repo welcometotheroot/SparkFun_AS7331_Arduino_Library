@@ -318,17 +318,23 @@ sfTkError_t sfDevAS7331::readAllUV(void)
 
         // Since result is more than 1 byte, need to order it correctly before conversion.
         // FSR is dependent on the channel being measured, so do that here.
-        _uva = convertRawUVVal(((uint16_t)dataRaw[1] << 8 | dataRaw[0]) * _fsrA, convFactor);
-        _uvb = convertRawUVVal(((uint16_t)dataRaw[3] << 8 | dataRaw[2]) * _fsrB, convFactor);
-        _uvc = convertRawUVVal(((uint16_t)dataRaw[5] << 8 | dataRaw[4]) * _fsrC, convFactor);
+        _rawUVA = (uint16_t)dataRaw[1] << 8 | dataRaw[0];
+        _rawUVB = (uint16_t)dataRaw[3] << 8 | dataRaw[2];
+        _rawUVC = (uint16_t)dataRaw[5] << 8 | dataRaw[4];
+        _uva = convertRawUVVal(_rawUVA * _fsrA, convFactor);
+        _uvb = convertRawUVVal(_rawUVB * _fsrB, convFactor);
+        _uvc = convertRawUVVal(_rawUVC * _fsrC, convFactor);
     }
     else
     {
         // If we're in CONT, CMD, or SYNS mode, use the normally calculated conversion factor.
         // Since result is more than 1 byte, need to order it correctly before conversion.
-        _uva = convertRawUVVal((uint16_t)dataRaw[1] << 8 | dataRaw[0], _conversionA);
-        _uvb = convertRawUVVal((uint16_t)dataRaw[3] << 8 | dataRaw[2], _conversionB);
-        _uvc = convertRawUVVal((uint16_t)dataRaw[5] << 8 | dataRaw[4], _conversionC);
+        _rawUVA = (uint16_t)dataRaw[1] << 8 | dataRaw[0];
+        _rawUVB = (uint16_t)dataRaw[3] << 8 | dataRaw[2];
+        _rawUVC = (uint16_t)dataRaw[5] << 8 | dataRaw[4];
+        _uva = convertRawUVVal(_rawUVA, _conversionA);
+        _uvb = convertRawUVVal(_rawUVB, _conversionB);
+        _uvc = convertRawUVVal(_rawUVC, _conversionC);
     }
 
     return ksfTkErrOk;
@@ -363,17 +369,23 @@ sfTkError_t sfDevAS7331::readAll(void)
 
         // Since result is more than 1 byte, need to order it correctly before conversion.
         // FSR is dependent on the channel being measured, so do that part here.
-        _uva = convertRawUVVal(((uint16_t)dataRaw[3] << 8 | dataRaw[2]) * _fsrA, convFactor);
-        _uvb = convertRawUVVal(((uint16_t)dataRaw[5] << 8 | dataRaw[4]) * _fsrB, convFactor);
-        _uvc = convertRawUVVal(((uint16_t)dataRaw[7] << 8 | dataRaw[6]) * _fsrC, convFactor);
+        _rawUVA = (uint16_t)dataRaw[3] << 8 | dataRaw[2];
+        _rawUVB = (uint16_t)dataRaw[5] << 8 | dataRaw[4];
+        _rawUVC = (uint16_t)dataRaw[7] << 8 | dataRaw[6];
+        _uva = convertRawUVVal(_rawUVA * _fsrA, convFactor);
+        _uvb = convertRawUVVal(_rawUVB * _fsrB, convFactor);
+        _uvc = convertRawUVVal(_rawUVC * _fsrC, convFactor);
     }
     else
     {
         // If we're in CONT, CMD, or SYNS mode, use the normally calculated conversion factor.
         // Since result is more than 1 byte, need to order it correctly before conversion.
-        _uva = convertRawUVVal((uint16_t)dataRaw[3] << 8 | dataRaw[2], _conversionA);
-        _uvb = convertRawUVVal((uint16_t)dataRaw[5] << 8 | dataRaw[4], _conversionB);
-        _uvc = convertRawUVVal((uint16_t)dataRaw[7] << 8 | dataRaw[6], _conversionC);
+        _rawUVA = (uint16_t)dataRaw[3] << 8 | dataRaw[2];
+        _rawUVB = (uint16_t)dataRaw[5] << 8 | dataRaw[4];
+        _rawUVC = (uint16_t)dataRaw[7] << 8 | dataRaw[6];
+        _uva = convertRawUVVal(_rawUVA, _conversionA);
+        _uvb = convertRawUVVal(_rawUVB, _conversionB);
+        _uvc = convertRawUVVal(_rawUVC, _conversionC);
     }
 
     // Since result is more than 1 byte, need to order it correctly before conversion.
@@ -417,6 +429,21 @@ float sfDevAS7331::getUVB(void)
 float sfDevAS7331::getUVC(void)
 {
     return _uvc;
+}
+
+uint16_t sfDevAS7331::getRawUVA(void)
+{
+    return _rawUVA;
+}
+
+uint16_t sfDevAS7331::getRawUVB(void)
+{
+    return _rawUVB;
+}
+
+uint16_t sfDevAS7331::getRawUVC(void)
+{
+    return _rawUVC;
 }
 
 float sfDevAS7331::getTemp(void)

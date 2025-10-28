@@ -388,6 +388,18 @@ class sfDevAS7331
     /// @return A float of the UVC reading.
     float getUVC(void);
 
+    /// @brief Returns the last valid raw UVA count.
+    /// @return A uint16_t of the raw UVA count (0-65535).
+    uint16_t getRawUVA(void);
+
+    /// @brief Returns the last valid raw UVB count.
+    /// @return A uint16_t of the raw UVB count (0-65535).
+    uint16_t getRawUVB(void);
+
+    /// @brief Returns the last valid raw UVC count.
+    /// @return A uint16_t of the raw UVC count (0-65535).
+    uint16_t getRawUVC(void);
+
     /// @brief Returns the last valid Temperature reading.
     /// @return A float of the Temperature reading.
     float getTemp(void);
@@ -698,6 +710,10 @@ class sfDevAS7331
     float _uvb;         // Last valid UVB result in uW/cm2.
     float _uvc;         // Last valid UVC result in uW/cm2.
     float _temperature; // Last valid temperature result in degC.
+
+    uint16_t _rawUVA;   // Last valid raw UVA count (0-65535).
+    uint16_t _rawUVB;   // Last valid raw UVB count (0-65535).
+    uint16_t _rawUVC;   // Last valid raw UVC count (0-65535).
 
     uint32_t _outputConversionTime; // Last valid output conversion time result in of clock cycle count.
 
